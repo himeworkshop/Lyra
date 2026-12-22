@@ -1,0 +1,62 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Lyra · 歌詞設定" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize"
+ Background="Transparent" Foreground="#F5F7F6" FontFamily="Segoe UI, Microsoft JhengHei UI" FontSize="14"
+ SizeToContent="Height" Width="408" ShowInTaskbar="False" UseLayoutRounding="True">
+    <Border CornerRadius="21" Background="#161B1C" BorderBrush="#434A49" BorderThickness="1" Padding="23,17,23,19" Margin="10">
+        <Border.Effect><DropShadowEffect BlurRadius="16" ShadowDepth="3" Color="Black" Opacity=".3"/></Border.Effect>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,18" LastChildFill="True">
+                    <Button Name="Done" DockPanel.Dock="Right" Style="{StaticResource Icon}" ToolTip="關閉設定">
+                        <Path Style="{StaticResource Line}" Data="M5 5 L15 15 M5 15 L15 5"/>
+                    </Button>
+                    <TextBlock FontSize="19" FontWeight="Bold"><Run Foreground="{StaticResource Mint}">Lyra</Run><Run>&#160;&#160;歌詞設定</Run></TextBlock>
+                </DockPanel>
+                <DockPanel LastChildFill="True" Margin="0,0,0,9">
+                    <TextBlock Width="84" Text="字體"/>
+                    <ComboBox Name="Fonts" IsTextSearchEnabled="True" ToolTip="選擇已安裝的字體"/>
+                </DockPanel>
+                <Grid Margin="0,2">
+                    <TextBlock Text="字體大小"/>
+                    <Slider Name="Size" Minimum="14" Maximum="76" Margin="83,0,65,0"/>
+                    <TextBlock Name="SizeLabel" Style="{StaticResource Value}"/>
+                </Grid>
+                <Grid Margin="0,2">
+                    <TextBlock Text="文字透明度"/>
+                    <Slider Name="TextFade" Minimum="0" Maximum="90" Margin="83,0,65,0"/>
+                    <TextBlock Name="TextLabel" Style="{StaticResource Value}"/>
+                </Grid>
+                <Grid Margin="0,2">
+                    <TextBlock Text="背景透明度"/>
+                    <Slider Name="BackFade" Minimum="0" Maximum="100" Margin="83,0,65,0"/>
+                    <TextBlock Name="BackLabel" Style="{StaticResource Value}"/>
+                </Grid>
+                <DockPanel Margin="0,6,0,3" LastChildFill="True">
+                    <TextBlock Width="84" Text="歌詞顏色"/>
+                    <StackPanel Orientation="Horizontal" Name="Colors"/>
+                </DockPanel>
+                <Border Style="{StaticResource Rule}"/>
+                <CheckBox Name="Ruby" Content="漢字振假名（ひらがな）" ToolTip="只在日文漢字上方標示平假名，字級為主歌詞的 70%"/>
+                <CheckBox Name="Second" Content="顯示下一句"/>
+                <CheckBox Name="Minimal" Content="只顯示歌詞" ToolTip="移開滑鼠後，隱藏歌名、按鈕和進度條"/>
+                <CheckBox Name="Top" Content="保持最上層"/>
+                <DockPanel Margin="0,6" LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Name="Minus" Content="−" FontSize="18" Padding="0" Width="32" Height="30" ToolTip="延後 0.1 秒"/>
+                        <Button Name="Offset" Padding="0" Background="Transparent" Foreground="{StaticResource Mint}" Width="83" ToolTip="按一下歸零"/>
+                        <Button Name="Plus" Content="＋" Padding="0" Width="32" Height="30" ToolTip="提早 0.1 秒"/>
+                    </StackPanel>
+                    <TextBlock Text="歌詞時間"/>
+                </DockPanel>
+                <Border Style="{StaticResource Rule}"/>
+                <CheckBox Name="Web" Content="自動查詢線上歌詞"/>
+                <TextBlock Text="啟用時會將曲名、歌手、專輯和曲長傳給 LRCLIB。" Foreground="{StaticResource Sub}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,18"/>
+                <DockPanel LastChildFill="False">
+                    <Button Name="Reset" Background="Transparent" Foreground="{StaticResource Sub}" Padding="3,8" Content="重設外觀"/>
+                    <Button Name="Preview" DockPanel.Dock="Right" Foreground="#15220F" Background="{StaticResource Mint}" Content="預覽歌詞"/>
+                    <Button Name="Open" DockPanel.Dock="Right" Margin="0,0,8,0" Content="載入檔案"/>
+                </DockPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</Window>
