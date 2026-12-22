@@ -105,7 +105,17 @@ internal static class Tests
             Check(kanji.All(k=>System.Text.RegularExpressions.Regex.IsMatch(k.Reading,"^[ぁ-ゖー]+$")), "hiragana");
             Check(Furigana.Analyze("キット こうちゃ コーヒー Hello!").Length == 0, "no kana or English labels");
             var okuri = Furigana.Analyze("食べる");
+            if (okuri.Length != 1 || okuri[0].Count != 1 || okuri[0].Reading != "た")
+            {
+                Console.OutputEncoding = System.Text.Encoding.UTF8;
+                foreach (string sample in new[] { "食べる", "夜空に星が光る", "静かな街を歩こう" })
+                    Console.WriteLine("Windows readings: " + string.Join(", ", Windows.Globalization.JapanesePhoneticAnalyzer.GetWords(sample, true)
+                        .Select(word => word.DisplayText + "=" + word.YomiText)));
+            }
             Check(okuri.Length == 1 && okuri[0].Count == 1 && okuri[0].Reading == "た", "skip okurigana");
+            var grouped = Furigana.ReadWord("食べる", "タベル", 3);
+            Check(grouped != null && grouped.Start == 3 && grouped.Count == 1 && grouped.Reading == "た", "grouped okurigana");
+            Check(Furigana.ReadWord("食べる", "たべ", 0) == null, "do not label unmatched kana");
             var target = new Track { Title = "夜中のキスミ", Artist = "ZUTOMAYO", Duration = 263 };
             var japanese = new LyricRecord { trackName = target.Title, artistName = "ずっと真夜中でいいのに。", duration = 275, syncedLyrics = "[00:01]青い空" };
             var latin = new LyricRecord { trackName = target.Title, artistName = "ZUTOMAYO", duration = 263, syncedLyrics = "[00:01]aoi sora" };

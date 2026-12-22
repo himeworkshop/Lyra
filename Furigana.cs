@@ -25,6 +25,23 @@ namespace Lyra
         static readonly Regex Hiragana = new Regex(@"^[ぁ-ゖゝゞー]+$");
         public static bool HasKana(string value) { return value != null && Kana.IsMatch(value); }
         public static bool HasKanji(string value) { return value != null && Kanji.IsMatch(value); }
+        internal static RubyPart ReadWord(string source, string yomi, int start)
+        {
+            if (string.IsNullOrEmpty(yomi)) return null;
+            string reading = new string(yomi.Normalize(NormalizationForm.FormKC)
+                .Select(c => c >= 'ァ' && c <= 'ヶ' ? (char)(c - 96) : c).ToArray());
+            if (!Hiragana.IsMatch(reading)) return null;
+            // Some dictionaries return a verb with its okurigana in one token.
+            int count = source.Length, length = reading.Length;
+            while (count > 0 && length > 0 && source[count - 1] == reading[length - 1])
+            {
+                count--;
+                length--;
+            }
+            if (length == 0 || !Ideographs.IsMatch(source.Substring(0, count))) return null;
+            return new RubyPart { Start = start, Count = count, Reading = reading.Substring(0, length) };
+        }
+
         public static RubyPart[] Analyze(string text)
         {
             var parts = new List<RubyPart>();
@@ -45,14 +62,12 @@ namespace Lyra
                         foreach (var word in JapanesePhoneticAnalyzer.GetWords(chunk, true))
                         {
                             string source = word.DisplayText;
-                            if (!HasKanji(source) || !Ideographs.IsMatch(source)) continue;
+                            if (!HasKanji(source)) continue;
                             int start = chunk.IndexOf(source, cursor, StringComparison.Ordinal);
                             if (start < 0) continue;
                             cursor = start + source.Length;
-                            string reading = new string(word.YomiText.Normalize(NormalizationForm.FormKC)
-                                .Select(c => c >= 'ァ' && c <= 'ヶ' ? (char)(c - 96) : c).ToArray());
-                            if (Hiragana.IsMatch(reading))
-                                parts.Add(new RubyPart { Start = at + start, Count = source.Length, Reading = reading });
+                            var part = ReadWord(source, word.YomiText, at + start);
+                            if (part != null) parts.Add(part);
                         }
                     }
                     at += size;
