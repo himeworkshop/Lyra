@@ -1,0 +1,11 @@
+Tests.exe
+Lyra.next.exe
+*.pdb
+*.tmp
+*.lrc
+settings.json
+first-run.png
+idle.png
+preview.png
+transparent.png
+settings.png
