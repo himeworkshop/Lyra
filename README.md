@@ -1,6 +1,8 @@
 # Lyra 桌面歌詞
 
-下載並執行 [Lyra.exe](./Lyra.exe)，再開啟 Windows 版 Spotify 播放音樂。Lyra 只讀取 Spotify 的 Windows 媒體資訊，不控制播放，不需要帳號密碼。
+**[直接下載 Lyra.exe（Windows x64）](https://github.com/himeworkshop/Lyra/releases/latest/download/Lyra.exe)** · [版本說明與 SHA-256](https://github.com/himeworkshop/Lyra/releases/latest)
+
+免安裝。下載後執行 Lyra.exe，再開啟 Spotify 桌面版播放音樂。首次啟動可選線上查詢或本機歌詞檔。Lyra 只讀取 Spotify 的 Windows 媒體資訊，不控制播放，不需要帳號密碼。
 
 ![日文歌詞與平假名標注](./furigana.png)
 
