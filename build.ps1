@@ -10,7 +10,8 @@ try {
         "$metadata\Windows.Foundation.winmd","$metadata\Windows.Globalization.winmd","$metadata\Windows.Media.winmd","$metadata\Windows.Storage.winmd")
     $flags = $refs | ForEach-Object { "/r:$_" }
     $common = @('/nologo','/utf8output','/codepage:65001','/platform:x64','/win32icon:Lyra.ico',
-        '/resource:Theme.xaml','/resource:Overlay.xaml','/resource:Settings.xaml','/resource:Versions.xaml','Versions.cs','Media.cs','Furigana.cs','Lyrics.cs','Preferences.cs','Overlay.cs')
+        '/resource:LICENSE,LICENSE','/resource:Theme.xaml','/resource:Overlay.xaml','/resource:Settings.xaml','/resource:Versions.xaml',
+        'AssemblyInfo.cs','Versions.cs','Media.cs','Furigana.cs','Lyrics.cs','Preferences.cs','Overlay.cs')
     if ($Tests) {
         & "$fx\csc.exe" /target:exe /debug:full /optimize- /main:Tests /out:Tests.exe @flags @common Tests.cs
     } else {

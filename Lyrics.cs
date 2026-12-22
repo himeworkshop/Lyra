@@ -120,7 +120,8 @@ namespace Lyra
                 BaseAddress = new Uri("https://lrclib.net/api/"),
                 Timeout = TimeSpan.FromSeconds(9), MaxResponseContentBufferSize = 4 * 1024 * 1024
             };
-            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "LyraDesktop/1.0 (Windows; file:./README.md)");
+            client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "LyraDesktop/" +
+                typeof(LyricsClient).Assembly.GetName().Version.ToString(3) + " (Windows; https://github.com/himeworkshop/Lyra)");
             client.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
             return client;
         }

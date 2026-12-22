@@ -2,6 +2,14 @@
 
 **[直接下載 Lyra.exe（Windows x64）](https://github.com/himeworkshop/Lyra/releases/latest/download/Lyra.exe)** · [版本說明與 SHA-256](https://github.com/himeworkshop/Lyra/releases/latest)
 
+Lyra is a Windows desktop lyrics overlay for Spotify with optional on-device Japanese reading aids. [MIT License](./LICENSE) · [Privacy policy](./PRIVACY.md) · [Code signing policy](./SIGNING.md)
+
+## Code signing policy
+
+目前的 v1.0.0 尚未簽章。Lyra 正在申請 SignPath Foundation 的免費開源簽章。若獲批，將透過 SignPath.io 提交建置成品，由維護者逐次審核。請參閱[簽章政策](./SIGNING.md)與[隱私政策](./PRIVACY.md)。
+
+## 開始使用
+
 免安裝。下載後執行 Lyra.exe，再開啟 Spotify 桌面版播放音樂。首次啟動可選線上查詢或本機歌詞檔。Lyra 只讀取 Spotify 的 Windows 媒體資訊，不控制播放，不需要帳號密碼。
 
 ![日文歌詞與平假名標注](./furigana.png)
@@ -34,6 +42,12 @@
 | 找回視窗 | 再次執行程式，或在系統匣選「移回主螢幕」。 |
 
 適用於本機 Spotify 桌面版。網頁播放器和其他裝置的遠端播放不在偵測範圍。同步需要 Spotify 提供播放時間軸。若 Windows 沒有提供時間軸，會改用可捲動的歌詞。
+
+移除時先結束 Lyra，再刪除執行檔及自己建立的捷徑。若要一併清除偏好設定，可刪除 `%LOCALAPPDATA%\LyraDesktop\settings.json`。
+
+## 授權
+
+Lyra 採用 [MIT 授權](./LICENSE)。本授權適用於 Lyra 專案的程式碼及隨附文件。從外部服務取得的歌詞與第三方商標由各權利人保有權利。
 
 ## 建置與測試
 
